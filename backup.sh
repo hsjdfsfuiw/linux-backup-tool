@@ -12,6 +12,10 @@ echo "Это важные данные, которые нельзя потеря
 # 4. Копируем файл в папку бэкапа
 cp important.txt "backup_$DATE/"
 
+# 6. Удаляем бэкапы старше 3 дней
+echo "Удаляем старые бэкапы..."
+find . -maxdepth 1 -type d -name "backup_*" ! -name "backup_$DATE" -mtime +3 -exec rm -rf {} +
+
 # 5. Выводим отчет об успешной работе
 echo "Бэкап успешно создан в папке: backup_$DATE"
 ls "backup_$DATE"
